@@ -1,0 +1,9 @@
+<div class="container w-75 border rounded-4 shadow col-lg-6 col-xxl-4 my-5 mx-auto p-5">
+  <%= simple_form_for @tweet do |f| %>
+    <%= f.input :text_original,
+    label: "Que piensas?",
+    label_html: { class: "h2 mb-4 " },
+    input_html: { class: "shadow mb-4" } %>
+    <div class='d-grid gap-2' ><%= f.button :submit, class:'btn btn-primary text-white ' %></div>
+  <%end%>
+</div>

@@ -1,0 +1,32 @@
+<%= turbo_stream_from "tweet_#{@tweet.id}"%>
+<div class='container w-75 my-5 '>
+ <div class='mb-3 form-control border-success p-5 secondary'> <%= @tweet.text_original %> </div>
+ <div class=" d-flex gap-2 mb-3">
+  <button class="btn btn-dark btn-md">Clear</button>
+  <button class="btn btn-light btn-md">Show example</button>
+</div>
+
+<%= turbo_frame_tag "tweet_shortener" do %>
+<div class="d-flex gap-5 mt-3">
+  <div>
+    <h4 class="text-muted">Tokens</h4>
+    <h5 class="fw-bold fs-2"><%= @tweet.input_token %></h5>
+  </div>
+  <div>
+    <h4 class="text-muted">Characters</h4>
+    <h5 class="fw-bold fs-2"><%= @tweet.text_shortener&.size %></h5>
+  </div>
+</div>
+
+<p class="card-text text-muted">
+  <span class="spinner-border spinner-border-sm"> </span>
+  Generando resumen...
+</p>
+ <blockquote class="blockquote border-start border-4 border-success bg-light p-3 rounded text-success mt-4">
+  <p class="mb-0">
+    <%= @tweet.text_shortener %>
+  </p>
+</blockquote>
+<% end %>
+
+</div>
